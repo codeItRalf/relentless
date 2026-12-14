@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relentless, a rhythm brawler for Android</title>
+<meta name="description" content="Strike on the beat. One farmer, three hard-rock songs, an army of orcs.">
+<meta name="theme-color" content="#0e1130">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Relentless">
+<meta property="og:description" content="Strike on the beat. One farmer, three hard-rock songs, an army of orcs.">
+<meta property="og:url" content="https://codeitralf.github.io/relentless/">
+<meta property="og:image" content="https://codeitralf.github.io/relentless/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{
+  --night:#0e1130; --deep:#090a1e; --cloud:#333b78; --mist:#b9c0ee; --text:#eef0ff;
+  --blood:#ed211a; --gold:#ffe64d; --button:#a81c17; --rim:#ff9e6b;
+  --pad:max(clamp(20px,5vw,72px),calc((100vw - 1240px)/2));
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--text);font:400 1.0625rem/1.6 "Liberation Sans",Arial,Helvetica,sans-serif}
+img,video{display:block;max-width:100%}
+a{color:var(--gold)}
+a:focus-visible,video:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.1;font-weight:700;text-wrap:balance}
+
+.hero{position:relative;min-height:min(92vh,900px);display:flex;align-items:flex-end;overflow:hidden;background:var(--deep)}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%}
+.hero img{object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(to bottom,rgba(14,17,48,0),var(--night) 92%)}
+.hero .in{position:relative;z-index:1;width:100%;padding:0 var(--pad) clamp(28px,5vw,56px)}
+h1{font-size:clamp(3rem,12.5vw,10.5rem);line-height:.9;font-weight:700;letter-spacing:-.015em;color:var(--blood);
+  -webkit-text-stroke:.09em #000;paint-order:stroke fill;filter:drop-shadow(0 .05em 0 #4d050a)}
+.hook{margin-top:.9rem;font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.4;max-width:34ch}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:1.5rem}
+.btn{display:inline-block;padding:.8em 1.5em;border-radius:14px;border:3px solid var(--rim);background:linear-gradient(#b9413b 0 46%,var(--button) 46%);
+  color:#fff;font-weight:700;font-size:1.15rem;text-decoration:none;box-shadow:0 6px 0 rgba(0,0,0,.5)}
+.btn:hover{filter:brightness(1.12)} .btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.5)}
+.small{color:var(--mist);font-size:.9375rem}
+
+section{padding:clamp(48px,8vw,104px) var(--pad)}
+.film{padding-top:clamp(24px,4vw,48px)}
+.film video{width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;border:3px solid var(--rim);background:#000}
+
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:center}
+.story h2{margin-bottom:1.1rem}
+.story p+p{margin-top:1em}
+.story p{max-width:56ch}
+.arc{width:100%;height:auto}
+
+.songs{padding-left:0;padding-right:0;padding-bottom:0}
+.songs>h2,.songs>p{padding:0 var(--pad)}
+.songs>p{margin-top:.8rem;color:var(--mist);max-width:calc(60ch + 2*var(--pad))}
+.band{position:relative;margin-top:6px;overflow:hidden;background:var(--deep)}
+.band:first-of-type{margin-top:clamp(28px,4vw,48px)}
+.band img{width:100%;height:auto;aspect-ratio:21/8;object-fit:cover}
+.band div{position:absolute;inset:auto 0 0;padding:90px var(--pad) clamp(18px,2.6vw,34px);background:linear-gradient(to bottom,rgba(9,10,30,0),rgba(9,10,30,.9))}
+.band h3{font-size:clamp(1.9rem,5.4vw,4.25rem);line-height:1;font-weight:700;text-shadow:0 3px 0 #000}
+.band p{margin-top:.5rem;max-width:58ch}
+
+.facts ul{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px}
+.facts li{padding:14px 0;border-top:1px solid var(--cloud)}
+.foot{padding:0 var(--pad) 56px;display:flex;flex-wrap:wrap;gap:10px 32px}
+
+@media (max-width:760px){
+  .hero{min-height:0;padding-top:74vw;background:var(--night)}
+  .hero img{height:92vw;object-position:27% 50%}
+  .hero::after{inset:46vw 0 auto;height:47vw}
+  .story{grid-template-columns:minmax(0,1fr)}
+  .band img{aspect-ratio:4/3}
+  .band:nth-of-type(1) img{object-position:4% 50%}.band:nth-of-type(2) img{object-position:12% 50%}.band:nth-of-type(3) img{object-position:62% 50%}
+  .band div{position:static;padding:18px var(--pad) 34px;background:none}
+}
+.l,.r{offset-rotate:auto;animation:in 1.846s linear infinite}
+.l{offset-path:path("M60 250 A190 190 0 0 1 250 60")}
+.r{offset-path:path("M440 250 A190 190 0 0 0 250 60")}
+.hit{transform-origin:250px 60px;animation:hit 1.846s linear infinite}
+@keyframes in{0%{offset-distance:0;opacity:0}12%{opacity:1}82%{offset-distance:100%;opacity:1}83%,100%{offset-distance:100%;opacity:0}}
+@keyframes hit{0%,81%{transform:scale(1)}84%{transform:scale(1.3)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .l,.r{animation:none;offset-distance:62%;opacity:1}.hit{animation:none}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img src="img/hero.jpg" width="1920" height="1080" alt="The farmer on a black dragon faces a huge red dragon in front of the moon.">
+  <div class="in">
+    <h1>RELENTLESS</h1>
+    <p class="hook">Strike on the beat. One farmer, three <span style="white-space:nowrap">hard-rock</span> songs, an army of orcs.</p>
+    <div class="act">
+      <!--BETA-->
+      <a class="btn" href="#film">Watch it play</a>
+      <span class="small">The open beta for Android is on its way to Google Play.</span>
+      <!--/BETA-->
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="film" id="film">
+  <video controls playsinline preload="none" poster="img/poster.jpg" width="1280" height="720" aria-label="Gameplay from all three songs">
+    <source src="video/relentless.mp4" type="video/mp4">
+  </video>
+</section>
+
+<section class="story">
+  <div>
+    <h2>You have no weapon. You go after them anyway.</h2>
+    <p>The orcs burned your farm and carried off your wife in a cage wagon. The farmer runs on his own; you tap, swipe and hold to strike, dodge and block.</p>
+    <p>Two marks run along the arc over his head. Press when they meet, and the orc in front of you goes down. Miss, and he hits you.</p>
+    <p>Keep a streak going and every hit is worth more, up to double. One miss and it starts again.</p>
+  </div>
+  <svg class="arc" viewBox="0 0 500 300" role="img" aria-label="Two marks run along an arc and meet at its top, where you press.">
+    <path d="M60 250 A190 190 0 0 1 440 250" fill="none" stroke="#8d95cf" stroke-width="50" stroke-linecap="round"/>
+    <path d="M60 250 A190 190 0 0 1 440 250" fill="none" stroke="#1a1b3d" stroke-width="44" stroke-linecap="round"/>
+    <rect class="l" x="-6" y="-20" width="12" height="40" rx="4" fill="#fff"/>
+    <rect class="r" x="-6" y="-20" width="12" height="40" rx="4" fill="#fff"/>
+    <g class="hit"><circle cx="250" cy="60" r="31" fill="#1a1b3d" stroke="#ffd21f" stroke-width="8"/><circle cx="250" cy="60" r="14" fill="none" stroke="#fff" stroke-width="5"/><circle cx="250" cy="60" r="5" fill="#fff"/></g>
+  </svg>
+</section>
+
+<section class="songs">
+  <h2>Three songs, three places</h2>
+  <p>Finish one to unlock the next. More than 500 beats to hit, ending in a duel with the orc king.</p>
+  <article class="band">
+    <img src="img/fields.jpg" width="1280" height="720" loading="lazy" alt="The farmer runs at an orc who raises a double-headed axe in a wheat field.">
+    <div><h3>The Fields</h3><p>From your burning farm through the wheat and into the orc war camp. Take what they drop: axes, cleavers, a mage's staff.</p></div>
+  </article>
+  <article class="band">
+    <img src="img/sky.jpg" width="1280" height="720" loading="lazy" alt="Two dragons fight in the night sky.">
+    <div><h3>The Sky</h3><p>A fight above the clouds, from one dragon's back to the next.</p></div>
+  </article>
+  <article class="band">
+    <img src="img/castle.jpg" width="1280" height="720" loading="lazy" alt="The farmer faces the orc king, who swings a war hammer in his throne room.">
+    <div><h3>The Castle</h3><p>Through the gate, up the stairs, and into the throne room where the king is waiting with a hammer.</p></div>
+  </article>
+</section>
+
+<section class="facts">
+  <h2>Good to know</h2>
+  <ul>
+    <li>Free. No ads, no purchases, no account.</li>
+    <li>Plays offline and collects no data.</li>
+    <li>Checkpoints, so a death does not send you back to the start of the song.</li>
+    <li>Timing calibration for your phone and headphones.</li>
+    <li>Cartoon blood in red or green: your choice. For players 13 and over.</li>
+    <li>The models, music and sound effects were made with generative AI tools.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="foot">
+    <span class="small">A game by codeItRalf</span>
+    <a class="small" href="mailto:codeitralf@gmail.com">codeitralf@gmail.com</a>
+    <a class="small" href="https://codeitralf.github.io/relentless-privacy/">Privacy policy</a>
+</footer>
+</body>
+</html>
